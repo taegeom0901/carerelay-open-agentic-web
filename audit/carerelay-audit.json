@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-10T07:48:19.989Z",
+  "auditedAt": "2026-12-10T07:48:57.575Z",
   "reports": [
     {
       "version": 1,
@@ -11,8 +11,8 @@
         "requestedNetwork": null,
         "networkName": "carerelay"
       },
-      "startedAt": "2026-12-10T07:48:19.864Z",
-      "durationMs": 75,
+      "startedAt": "2026-12-10T07:48:57.492Z",
+      "durationMs": 39,
       "score": 100,
       "grade": "A+",
       "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",
@@ -960,8 +960,8 @@
         "requestedNetwork": null,
         "networkName": "insurer"
       },
-      "startedAt": "2026-12-10T07:48:19.950Z",
-      "durationMs": 38,
+      "startedAt": "2026-12-10T07:48:57.547Z",
+      "durationMs": 26,
       "score": 100,
       "grade": "A+",
       "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",

@@ -297,6 +297,19 @@ class CareRelayTest {
     assert.ok(document.getElementById("cap-note").textContent.includes("4.25×"));
   }
 
+  /** A capped bill and an uncapped one read differently under the bar. */
+  static async testCapNoteFollowsTheSettlement() {
+    await App.page.runDemo({stageMs: 0, scenarioId: "mri-outpatient"});
+    assert.match(document.getElementById("cap-note").textContent, /4\.25×/);
+    assert.match(document.getElementById("cap-note").textContent, /₩410,000 of the insurer's share sits above it/);
+    await App.page.runDemo({stageMs: 0, scenarioId: "lost-referral"});
+    assert.match(document.getElementById("cap-note").textContent, /under the ₩200,000 per-visit cap/);
+    assert.match(document.getElementById("cap-note").textContent, /coinsurance and the deductible/);
+    assert.match(document.getElementById("settle-hold").textContent, /Held: Referral letter/);
+    assert.match(document.getElementById("scan-status").textContent, /^Held: Missing Referral letter/);
+    assert.equal(document.getElementById("claim-btn").disabled, true);
+  }
+
   /** The four bills are on the page, and picking one fills the form. */
   static async testScenariosFillTheForm() {
     const cards = document.getElementById("scenario-list").children;
@@ -760,6 +773,7 @@ test("network is valid, keeps its grounding rules and calls no partner", CareRel
 test("agentTools are local-only page actions with no TODO", CareRelayTest.testActionsMatchManifest);
 test("the bridge shares the protocol and nothing that writes", CareRelayTest.testBridgeSharesOnlyTheProtocol);
 test("the first relay lands on the page with its payout", CareRelayTest.testDemoLandsOnThePage);
+test("the cap note follows the settlement", CareRelayTest.testCapNoteFollowsTheSettlement);
 test("the bills fill the form", CareRelayTest.testScenariosFillTheForm);
 test("the page reads the insurer's published policy", CareRelayTest.testPeerHandshake);
 test("an unreadable peer falls back to the bundled copy", CareRelayTest.testPeerFallback);

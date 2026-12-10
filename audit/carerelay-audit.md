@@ -5,7 +5,7 @@
 - Rubric: AgentGuard rubric v1 · MVP Profile 0.3
 - Target: http://localhost:8080/carerelay/
 - Network: `carerelay`
-- Audited: 2026-12-10T07:48:19.864Z (75 ms)
+- Audited: 2026-12-10T07:48:57.492Z (39 ms)
 - Auditor: AgentGuard scanner v1 (entry 1), reading public artifacts only; no target code executed
 
 ## Dimensions
@@ -278,7 +278,7 @@
 - Rubric: AgentGuard rubric v1 · MVP Profile 0.3
 - Target: http://localhost:8080/carerelay/peer/
 - Network: `insurer`
-- Audited: 2026-12-10T07:48:19.950Z (38 ms)
+- Audited: 2026-12-10T07:48:57.547Z (26 ms)
 - Auditor: AgentGuard scanner v1 (entry 1), reading public artifacts only; no target code executed
 
 ## Dimensions

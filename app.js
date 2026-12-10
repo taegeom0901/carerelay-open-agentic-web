@@ -564,7 +564,7 @@ export class CareRelayPage {
       return this.status;
     }
     if (relay.status === "held") {
-      return "Held at the document stage: " + (relay.holdReason || "a required document is missing") + ".";
+      return "Held: " + (relay.holdReason || "a required document is missing.");
     }
     if (relay.status === "ready") {
       const settlement = relay.settlement;
@@ -1163,7 +1163,7 @@ export class CareRelayPage {
       if (hold) {
         hold.textContent = relay ? "The payout appears when the document stage runs." : "No relay open.";
       }
-      this.renderBar(null);
+      this.renderBar(null, null);
       return;
     }
     set("settle-total", won(settlement.total));
@@ -1181,14 +1181,15 @@ export class CareRelayPage {
           ? "Payment statement needed: " + settlement.paymentStatement.reason
           : "No hold. " + settlement.paymentStatement.reason;
     }
-    this.renderBar(settlementBar(settlement));
+    this.renderBar(settlementBar(settlement), settlement);
   }
 
   /**
    * Draw the bill / cap / payout bar.
    * @param bar A bar from settlementBar(), or null.
+   * @param settlement The settlement behind the bar, for the note under it.
    */
-  renderBar(bar) {
+  renderBar(bar, settlement) {
     const total = this.el("cap-total");
     const cap = this.el("cap-cap");
     const payable = this.el("cap-payable");
@@ -1231,9 +1232,10 @@ export class CareRelayPage {
     }
     if (note) {
       const ratio = bar.cap > 0 ? (bar.total / bar.cap).toFixed(2) : "0";
-      note.textContent = bar.payable >= bar.total
-        ? "The whole bill is inside the cap on this claim."
-        : "The bill is " + ratio + "× the per-visit cap of " + won(bar.cap) + ": " + won(bar.total - bar.payable) + " of it is paid by the patient or not at all.";
+      const capped = settlement ? settlement.reduction : 0;
+      note.textContent = capped > 0
+        ? "The bill is " + ratio + "× the per-visit cap of " + won(bar.cap) + ": " + won(capped) + " of the insurer's share sits above it and is not paid, so the patient carries " + won(bar.total - bar.payable) + " in all."
+        : "The bill is under the " + won(bar.cap) + " per-visit cap: the insurer pays its share, and the " + won(bar.total - bar.payable) + " left with the patient is coinsurance and the deductible, which this policy never pays.";
     }
   }
 
