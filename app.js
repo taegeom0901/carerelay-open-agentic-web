@@ -1450,11 +1450,13 @@ export class CareRelayPage {
     if (lines && settlement) {
       const rows = [
         ["Billed", won(settlement.total)],
-        ["Patient pays", won(settlement.coinsurance.patientShare + settlement.deductible)],
+        ["Patient coinsurance + deductible", won(settlement.coinsurance.patientShare + settlement.deductible)],
         ["Insurer pays", won(settlement.payable)],
-        ["Cap", won(settlement.perVisit.cap)],
-        ["Policy", settlement.policyId],
       ];
+      if (settlement.reduction > 0) {
+        rows.push(["Above the cap", won(settlement.reduction)]);
+      }
+      rows.push(["Cap", won(settlement.perVisit.cap)], ["Policy", settlement.policyId]);
       for (const [label, value] of rows) {
         const row = CareRelayPage.make("li", "outcome-line");
         row.append(CareRelayPage.make("span", "outcome-line-name", label));
