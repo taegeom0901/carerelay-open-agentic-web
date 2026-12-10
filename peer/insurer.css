@@ -1,0 +1,54 @@
+/* The insurer desk's own page: one policy, published. */
+
+:root {
+  --paper: #fbf6ee;
+  --ink: #241d14;
+  --ink-soft: #5c5142;
+  --line: #e0d4c2;
+  --amber: #a55a12;
+  --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 60px;
+  background: radial-gradient(900px 500px at 90% -10%, #f6e7d2 0%, transparent 60%), var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
+  line-height: 1.55;
+}
+
+header, main, footer { max-width: 860px; margin: 0 auto; }
+header { padding: 48px 0 8px; }
+
+.eyebrow { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; letter-spacing: -0.02em; }
+.lede { color: var(--ink-soft); max-width: 64ch; margin: 0 0 18px; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; }
+a { color: #7a4109; text-underline-offset: 3px; }
+
+section { margin: 34px 0 0; }
+h2 { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 10px; }
+p { margin: 8px 0; }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.84rem; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin: 14px 0; }
+.facts div { border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.facts dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.facts dd { margin: 2px 0 0; font-size: 0.88rem; word-break: break-word; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fffdf8; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child th, tr:last-child td { border-bottom: none; }
+th[scope="row"] { font-weight: 500; color: var(--ink-soft); width: 46%; }
+
+.sample { background: #2a2219; color: #f6ecdd; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; }
+
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-soft); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

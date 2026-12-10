@@ -1,0 +1,89 @@
+{
+  "brand": "CareRelay Insurer Desk",
+  "spec_profile": "worldwide-agentic-web-mvp/0.3",
+  "version": "1.0.0",
+  "license": "MIT",
+  "networks": [
+    {
+      "name": "insurer",
+      "front_man": "insurer_reviewer",
+      "hocon": "./insurer.network.json",
+      "description": "The insurer side of CareRelay: it publishes the claim policy it judges a bill by and answers a patient agent's claim with it.",
+      "tags": [
+        "agentified-website",
+        "insurance",
+        "insurer-agent",
+        "counterparty"
+      ],
+      "sample_queries": [
+        "What does this policy pay on an outpatient visit, and which cap binds?",
+        "Would an 850,000 won MRI, split 250,000 covered and 600,000 non-covered, be paid?",
+        "Which documents does an imaging claim need?",
+        "Pay the claim into the patient's bank account today."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The insurer desk calls no other network. It answers whoever asks, with the reads its bridge shares."
+  },
+  "execution_limits": {
+    "max_depth": 2,
+    "max_agent_invocations": 4,
+    "max_remote_calls": 0,
+    "max_concurrency": 1,
+    "max_elapsed_ms": 45000
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "insurer",
+    "front_man": "insurer_reviewer",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#a55a12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "insurer",
+        "front_man": "insurer_reviewer",
+        "aliases": [
+          "insurer",
+          "insurer_reviewer"
+        ],
+        "url": "insurer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./peer-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_claim_policy",
+      "get_claim_quote"
+    ]
+  }
+}

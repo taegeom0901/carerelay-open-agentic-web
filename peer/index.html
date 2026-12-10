@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The insurer side of CareRelay: the published claim policy and the agent that answers a patient agent's claim with it.">
+    <meta name="color-scheme" content="light">
+    <title>CareRelay Insurer Desk · the policy, published</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="insurer.css">
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">CareRelay · peer network</p>
+      <h1>Insurer Desk</h1>
+      <p class="lede">
+        This is the insurer's own agentic site, not a mock inside CareRelay. It publishes the
+        claim policy it judges a bill by, and it answers a patient agent's claim with it — on
+        its own origin, with its own manifest, network definition and action bridge.
+      </p>
+      <nav>
+        <a href="../">← CareRelay relay</a>
+        <a href="agent-manifest.json">agent-manifest.json</a>
+        <a href="insurer.network.json">insurer.network.json</a>
+        <a href="bridge/action-bridge.html">action bridge</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="network-title">
+        <h2 id="network-title">The published network</h2>
+        <dl class="facts">
+          <div><dt>Network</dt><dd class="mono">insurer</dd></div>
+          <div><dt>Front agent</dt><dd class="mono">insurer_reviewer</dd></div>
+          <div><dt>Policy id</dt><dd class="mono">silson-4th-gen-2026</dd></div>
+          <div><dt>Shared reads</dt><dd class="mono">get_claim_policy · get_claim_quote</dd></div>
+          <div><dt>Shared writes</dt><dd>none</dd></div>
+          <div><dt>Allowed callers</dt><dd class="mono">https://taegeom0901.github.io · loopback</dd></div>
+        </dl>
+        <p class="muted">
+          The policy lives in <code class="mono">metadata.claim_policy</code> of the network
+          definition, so a patient agent on any origin can read the caps it is judged by
+          without asking this desk's assistant. The bridge shares two reads and no write.
+        </p>
+      </section>
+
+      <section aria-labelledby="policy-title">
+        <h2 id="policy-title">What the policy pays</h2>
+        <table>
+          <caption class="visually-hidden">Claim policy rules</caption>
+          <tbody>
+            <tr><th scope="row">Coinsurance, covered (급여)</th><td class="mono">20%</td></tr>
+            <tr><th scope="row">Coinsurance, non-covered (비급여)</th><td class="mono">30%</td></tr>
+            <tr><th scope="row">Outpatient deductible</th><td class="mono">₩10,000 per visit</td></tr>
+            <tr><th scope="row">Inpatient deductible</th><td class="mono">₩0</td></tr>
+            <tr><th scope="row">Outpatient cap</th><td class="mono">₩200,000 per visit</td></tr>
+            <tr><th scope="row">Inpatient cap</th><td class="mono">₩500,000 per visit</td></tr>
+            <tr><th scope="row">Annual cap</th><td class="mono">₩5,000,000 · ₩380,000 already paid</td></tr>
+            <tr><th scope="row">Visit claim needs</th><td>Receipt · itemized statement</td></tr>
+            <tr><th scope="row">Prescription claim needs</th><td>Receipt · itemized statement · prescription</td></tr>
+            <tr><th scope="row">Imaging claim needs</th><td>Receipt · itemized statement · referral letter</td></tr>
+            <tr><th scope="row">Payment statement</th><td>Issued whenever a cap or an excluded line reduces the payout</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small">
+          A simplified fourth-generation Korean indemnity policy, written so every number on
+          CareRelay's page can be checked by hand. It is a demo: this desk files nothing, pays
+          nothing and decides no real coverage.
+        </p>
+      </section>
+
+      <section aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask it from another site</h2>
+        <p>
+          Load <code class="mono">bridge/action-bridge.html</code> in a hidden frame, then call
+          <code class="mono">get_claim_quote</code> with a scenario id or a bill. The answer is a
+          pure function of the published policy and the claim, which is why any origin the
+          bridge lists gets the same numbers CareRelay's page shows.
+        </p>
+        <pre class="sample"><code>get_claim_quote({scenarioId: "mri-outpatient"})
+→ payout ₩200,000 on ₩850,000 · cap binds · payment statement needed</code></pre>
+        <p class="muted small">
+          A visitor's browser runs the calling network on the visitor's own key; this desk
+          holds no key and no patient data.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>CareRelay Insurer Desk · peer network of <a href="../">CareRelay</a> · MIT · AgentGuard 100/100 (A+)</p>
+    </footer>
+  </body>
+</html>

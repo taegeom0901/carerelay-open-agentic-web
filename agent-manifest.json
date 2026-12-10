@@ -1,0 +1,98 @@
+{
+  "brand": "CareRelay",
+  "spec_profile": "worldwide-agentic-web-mvp/0.3",
+  "version": "1.0.0",
+  "license": "MIT",
+  "networks": [
+    {
+      "name": "carerelay",
+      "front_man": "carerelay_agent",
+      "hocon": "./carerelay.network.json",
+      "description": "Carry one hospital bill through a patient portal, a hospital desk, a pharmacy and an insurer's review agent, and see the payout the published policy produces.",
+      "tags": [
+        "agentified-website",
+        "healthcare",
+        "insurance",
+        "multi-agent",
+        "relay"
+      ],
+      "sample_queries": [
+        "What is happening in the relay right now, and what does the insurer pay?",
+        "Why is the payout only 200,000 won on an 850,000 won MRI?",
+        "Run the asthma visit with the pharmacy stop.",
+        "A 300,000 won bill split 180,000 covered and 120,000 non-covered, outpatient: what would it pay?",
+        "The referral letter arrived: attach it and finish the claim.",
+        "File the claim with the insurer now."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "CareRelay calls no partner network at runtime. The insurer agent's published policy is read by this page, and the page, not the model, chooses which origin to fetch it from."
+  },
+  "execution_limits": {
+    "max_depth": 3,
+    "max_agent_invocations": 12,
+    "max_remote_calls": 0,
+    "max_concurrency": 1,
+    "max_elapsed_ms": 90000
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carerelay",
+    "front_man": "carerelay_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f6b5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carerelay",
+        "front_man": "carerelay_agent",
+        "aliases": [
+          "carerelay",
+          "carerelay_agent"
+        ],
+        "url": "carerelay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_relay_state",
+      "list_scenarios",
+      "get_relay_protocol",
+      "estimate_claim",
+      "start_care_relay",
+      "attach_document",
+      "submit_insurance_claim",
+      "revoke_care_relay"
+    ]
+  }
+}

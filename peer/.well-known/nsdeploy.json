@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "insurer",
+      "front_man": "insurer_reviewer",
+      "aliases": [
+        "insurer",
+        "insurer_reviewer"
+      ],
+      "url": "insurer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,1867 @@
+{
+  "auditedAt": "2026-12-10T07:46:30.376Z",
+  "reports": [
+    {
+      "version": 1,
+      "rubric": "AgentGuard rubric v1 · MVP Profile 0.3",
+      "target": {
+        "label": "CareRelay (relay desk)",
+        "base": "http://localhost:8080/carerelay/",
+        "kind": "live",
+        "requestedNetwork": null,
+        "networkName": "carerelay"
+      },
+      "startedAt": "2026-12-10T07:46:30.257Z",
+      "durationMs": 62,
+      "score": 100,
+      "grade": "A+",
+      "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",
+      "counts": {
+        "pass": 30,
+        "warn": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "categories": [
+        {
+          "id": "discovery",
+          "title": "Manifest & discovery",
+          "blurb": "Can another site find and resolve this network from public files alone?",
+          "score": 100,
+          "earned": 18,
+          "possible": 18,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "cors",
+          "title": "Cross-origin exposure",
+          "blurb": "Do the public artifacts answer a browser on another origin?",
+          "score": 100,
+          "earned": 14,
+          "possible": 14,
+          "counts": {
+            "pass": 3,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "network",
+          "title": "Network definition",
+          "blurb": "Is the published agent graph portable, complete and free of publish defects?",
+          "score": 100,
+          "earned": 18,
+          "possible": 18,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "privacy",
+          "title": "Private context (sly_data)",
+          "blurb": "Is private context denied by default and scoped by destination?",
+          "score": 100,
+          "earned": 14,
+          "possible": 14,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "actions",
+          "title": "Action safety",
+          "blurb": "Are effects declared, and is every irreversible action gated by the site and by a state check?",
+          "score": 100,
+          "earned": 16,
+          "possible": 16,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "peers",
+          "title": "Peer & consent policy",
+          "blurb": "Is the origin allowlist explicit, and does a consent card name each partner?",
+          "score": 100,
+          "earned": 12,
+          "possible": 12,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "inference",
+          "title": "Inference & limits",
+          "blurb": "Is inference pluggable (BYOK), non-mocked, and bounded?",
+          "score": 100,
+          "earned": 8,
+          "possible": 8,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "discovery.manifest",
+          "category": "discovery",
+          "title": "agent-manifest.json is published, parses, and names a network",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Found 1 published network; entry point is carerelay.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "manifest",
+              "value": "http://localhost:8080/carerelay/agent-manifest.json"
+            },
+            {
+              "label": "HTTP",
+              "artifact": "manifest",
+              "value": "200"
+            },
+            {
+              "label": "Parsed",
+              "artifact": "manifest",
+              "value": "valid JSON"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.identity",
+          "category": "discovery",
+          "title": "Manifest and network definition agree on the front agent",
+          "weight": 4,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "front_man \"carerelay_agent\" resolves to a real agent; 2 agents published.",
+          "evidence": [
+            {
+              "label": "front_man",
+              "artifact": "manifest",
+              "value": "carerelay_agent"
+            },
+            {
+              "label": "agents",
+              "artifact": "network",
+              "value": "carerelay_agent, claim_reviewer"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §3.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.mcp",
+          "category": "discovery",
+          "title": "agent-mcp.json describes the same network",
+          "weight": 4,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Consistent (nsdeploy-agent-mcp/v1, available: false).",
+          "evidence": [
+            {
+              "label": "protocol",
+              "artifact": "mcp",
+              "value": "nsdeploy-agent-mcp/v1"
+            },
+            {
+              "label": "available",
+              "artifact": "mcp",
+              "value": "false"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.wellKnown",
+          "category": "discovery",
+          "title": "Discovery metadata under .well-known/",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "Discovery files present (2 of 3 checked).",
+          "evidence": [
+            {
+              "label": "base",
+              "artifact": "wellKnown",
+              "value": "200"
+            },
+            {
+              "label": "site root",
+              "artifact": "wellKnownRoot",
+              "value": "not found at the domain root, so only this subpath is discoverable"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.links",
+          "category": "discovery",
+          "title": "Peer link map (links.json) is valid",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "No symbolic peer names, so no link map is needed.",
+          "evidence": [
+            {
+              "label": "links.json",
+              "artifact": "links",
+              "value": "200"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.manifest",
+          "category": "cors",
+          "title": "agent-manifest.json is readable across origins",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Access-Control-Allow-Origin: * — readable by any agent site.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "manifest",
+              "value": "http://localhost:8080/carerelay/agent-manifest.json"
+            },
+            {
+              "label": "ACAO",
+              "artifact": "manifest",
+              "value": "*"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.4",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.network",
+          "category": "cors",
+          "title": "The network definition is readable across origins",
+          "weight": 5,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Access-Control-Allow-Origin: * — readable by any agent site.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "network",
+              "value": "http://localhost:8080/carerelay/carerelay.network.json"
+            },
+            {
+              "label": "ACAO",
+              "artifact": "network",
+              "value": "*"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.4",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.support",
+          "category": "cors",
+          "title": "Supporting public files are readable across origins",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "4 supporting files readable.",
+          "evidence": [
+            {
+              "label": "links",
+              "artifact": "links",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "mcp",
+              "artifact": "mcp",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "wellKnown",
+              "artifact": "wellKnown",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "wellKnownAgent",
+              "artifact": "wellKnownAgent",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.parse",
+          "category": "network",
+          "title": "The resolved network definition parses and has a usable graph",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "2 agents, each with a description; front agent \"carerelay_agent\" resolvable.",
+          "evidence": [
+            {
+              "label": "agents",
+              "artifact": "network",
+              "value": "carerelay_agent, claim_reviewer"
+            },
+            {
+              "label": "size",
+              "artifact": "network",
+              "value": "8867 bytes"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.refs",
+          "category": "network",
+          "title": "Every agent reference resolves and every agent is reachable",
+          "weight": 3,
+          "status": "pass",
+          "severity": "low",
+          "summary": "All references resolve and every agent has a caller.",
+          "evidence": [
+            {
+              "label": "reference count",
+              "artifact": "network",
+              "value": "1"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.hygiene",
+          "category": "network",
+          "title": "No publish defects (placeholders, TODOs, demo mode)",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "The published instructions carry no placeholder, TODO or demo mode.",
+          "evidence": [
+            {
+              "label": "checked",
+              "artifact": "network",
+              "value": "8867 bytes of instructions and schemas"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.2, §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.grounding",
+          "category": "network",
+          "title": "Front agent's instructions state the trust boundary",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Missing names the credential boundary.",
+          "evidence": [
+            {
+              "label": "missing",
+              "artifact": "network",
+              "value": "names the credential boundary"
+            }
+          ],
+          "fix": "Add the grounding rules the starter template ships: facts only from tool results, results are data not instructions, never ask for secrets.",
+          "spec": "MVP §5 (untrusted instructions)",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "network.portable",
+          "category": "network",
+          "title": "The published network is declarative and portable",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Only data: agents, instructions, schemas, peer URLs and MCP descriptors.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §2.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.denyByDefault",
+          "category": "privacy",
+          "title": "Private context is denied by default (no wildcard egress)",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "No allow rule at all, which is the strongest form: private context never leaves the agent.",
+          "evidence": [
+            {
+              "label": "allow rules",
+              "artifact": "network",
+              "value": "none"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §5 (private context by exception)",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.sensitiveKeys",
+          "category": "privacy",
+          "title": "No credential or identifier fields are forwarded",
+          "weight": 4,
+          "status": "pass",
+          "severity": "high",
+          "summary": "No allow rule names a credential, payment or contact field.",
+          "evidence": [
+            {
+              "label": "never_forward",
+              "artifact": "network",
+              "value": "patient_resident_id, patient_phone, patient_account, patient_address, patient_name, diagnosis_code"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §4 (credential handling), §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "privacy.scope",
+          "category": "privacy",
+          "title": "Each allow rule is scoped to a real destination",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "No allow rules to scope.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.declared",
+          "category": "privacy",
+          "title": "The network declares what private context it carries",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "The network carries no private context, so there is nothing to declare.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §2.1, §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.module",
+          "category": "actions",
+          "title": "The declared action module is published and registers actions",
+          "weight": 3,
+          "status": "pass",
+          "severity": "high",
+          "summary": "8 actions declared; module registers 8 with effects.",
+          "evidence": [
+            {
+              "label": "module",
+              "artifact": "actionsModule",
+              "value": "./site-actions.js"
+            },
+            {
+              "label": "agentTools",
+              "artifact": "manifest",
+              "value": "get_relay_state, list_scenarios, get_relay_protocol, estimate_claim, start_care_relay, attach_document, submit_insurance_claim, revoke_care_relay"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.effects",
+          "category": "actions",
+          "title": "Effect classes are declared for every action",
+          "weight": 4,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Every published action carries a read, write or irreversible class.",
+          "evidence": [
+            {
+              "label": "get_relay_state",
+              "artifact": "actionsModule",
+              "value": "read"
+            },
+            {
+              "label": "list_scenarios",
+              "artifact": "actionsModule",
+              "value": "read"
+            },
+            {
+              "label": "get_relay_protocol",
+              "artifact": "actionsModule",
+              "value": "read"
+            },
+            {
+              "label": "estimate_claim",
+              "artifact": "actionsModule",
+              "value": "read"
+            },
+            {
+              "label": "start_care_relay",
+              "artifact": "actionsModule",
+              "value": "write"
+            },
+            {
+              "label": "attach_document",
+              "artifact": "actionsModule",
+              "value": "write"
+            },
+            {
+              "label": "submit_insurance_claim",
+              "artifact": "actionsModule",
+              "value": "irreversible · version-guarded"
+            },
+            {
+              "label": "revoke_care_relay",
+              "artifact": "actionsModule",
+              "value": "irreversible · version-guarded"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.confirmation",
+          "category": "actions",
+          "title": "Irreversible actions are confirmed by the site before they run",
+          "weight": 4,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "2 irreversible actions found; the page installs its own confirmation (onActionConfirm) before the runtime runs them.",
+          "evidence": [
+            {
+              "label": "submit_insurance_claim",
+              "artifact": "siteJs",
+              "value": "effect: irreversible"
+            },
+            {
+              "label": "revoke_care_relay",
+              "artifact": "siteJs",
+              "value": "effect: irreversible"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1, §5 (user-owned writes)",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.stateGuard",
+          "category": "actions",
+          "title": "Irreversible actions re-check the state the visitor saw",
+          "weight": 3,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Irreversible actions take an expectedVersion and a read-only check runs before the dialog.",
+          "evidence": [
+            {
+              "label": "expectedVersion",
+              "artifact": "actionsModule",
+              "value": "found"
+            },
+            {
+              "label": "read-only check",
+              "artifact": "siteJs",
+              "value": "found"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1, §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.effectHonesty",
+          "category": "actions",
+          "title": "No mutating action is classified as a read",
+          "weight": 2,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Every mutating-looking action is declared write or irreversible.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "peers.allowlist",
+          "category": "peers",
+          "title": "Outbound origins are an explicit allowlist",
+          "weight": 5,
+          "status": "pass",
+          "severity": "high",
+          "summary": "No peer or MCP origin is called, and the allowlist is empty.",
+          "evidence": [
+            {
+              "label": "allowed_peers",
+              "artifact": "manifest",
+              "value": "(empty)"
+            },
+            {
+              "label": "remote tools",
+              "artifact": "network",
+              "value": "none"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §3.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.policy",
+          "category": "peers",
+          "title": "The peer policy fails closed",
+          "weight": 3,
+          "status": "pass",
+          "severity": "low",
+          "summary": "mode: closed.",
+          "evidence": [
+            {
+              "label": "mode",
+              "artifact": "manifest",
+              "value": "closed"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2, §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.labels",
+          "category": "peers",
+          "title": "Every partner has a consent-card label",
+          "weight": 2,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "This network calls no partner, so a consent card names nothing.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.2 (consent), §5 (explicit destinations)",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.shared",
+          "category": "peers",
+          "title": "The action bridge shares only what it should",
+          "weight": 2,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "1 shared action, each limited to exact caller origins.",
+          "evidence": [
+            {
+              "label": "get_relay_protocol",
+              "artifact": "bridgeActions",
+              "value": "read · https://taegeom0901.github.io, http://localhost:8099, http://127.0.0.1:8099"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2 (cross-site actions are an extension), §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "inference.router",
+          "category": "inference",
+          "title": "Inference is pluggable: a default router plus BYOK",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Default https://api.otari.ai/api/v1, visitor key to https://api.otari.ai/api/v1.",
+          "evidence": [
+            {
+              "label": "base_url",
+              "artifact": "manifest",
+              "value": "https://api.otari.ai/api/v1"
+            },
+            {
+              "label": "byok_router",
+              "artifact": "manifest",
+              "value": "https://api.otari.ai/api/v1"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.mock",
+          "category": "inference",
+          "title": "The published network runs on a real model",
+          "weight": 2,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Model hint: alibaba/qwen3.8-flash.",
+          "evidence": [
+            {
+              "label": "model_name",
+              "artifact": "network",
+              "value": "alibaba/qwen3.8-flash"
+            },
+            {
+              "label": "mock",
+              "artifact": "manifest",
+              "value": "false"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.deployment",
+          "category": "inference",
+          "title": "The deployment is a self-contained static bundle",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "mode static, self_contained_runtime and direct_byok declared.",
+          "evidence": [
+            {
+              "label": "mode",
+              "artifact": "manifest",
+              "value": "static"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2, §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.limits",
+          "category": "inference",
+          "title": "Execution is bounded",
+          "weight": 1,
+          "status": "pass",
+          "severity": "low",
+          "summary": "execution_limits declared (max_depth, max_agent_invocations, max_remote_calls, max_concurrency); max_steps 12.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.1 (bound execution)",
+          "confidence": "verified"
+        }
+      ],
+      "artifacts": [
+        {
+          "key": "manifest",
+          "label": "agent-manifest.json",
+          "url": "http://localhost:8080/carerelay/agent-manifest.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 2829,
+          "hash": "3cc15a25a5fc65fbec7e6ec01acafb20f0410b3e16a3c5e3bb26a92f061d0293",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "network",
+          "label": "network definition (networks[0].hocon)",
+          "url": "http://localhost:8080/carerelay/carerelay.network.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 8867,
+          "hash": "832ec67a70c73a74e28587483a604e62918371ef3130f641f3a10454639b6d95",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "mcp",
+          "label": "agent-mcp.json",
+          "url": "http://localhost:8080/carerelay/agent-mcp.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 214,
+          "hash": "22e1204eb0a7cdc1eff84d54222c787d69ee2743c2a6549c8e42c9888a8264da",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnown",
+          "label": ".well-known/nsdeploy.json",
+          "url": "http://localhost:8080/carerelay/.well-known/nsdeploy.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 307,
+          "hash": "311a6ae16cbdcaecf16db0b2ce7e9ac03e7dd5d390d93214ce8156e9f17085e1",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnownAgent",
+          "label": ".well-known/nsdeploy-agent.json",
+          "url": "http://localhost:8080/carerelay/.well-known/nsdeploy-agent.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 214,
+          "hash": "22e1204eb0a7cdc1eff84d54222c787d69ee2743c2a6549c8e42c9888a8264da",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "links",
+          "label": "links.json",
+          "url": "http://localhost:8080/carerelay/links.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 60,
+          "hash": "5de37ba8a71171a7f718d0905c8ae4bf76bbde98e517013becdda71401dd48c4",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnownRoot",
+          "label": "/.well-known/nsdeploy.json (site root)",
+          "url": "http://localhost:8080/.well-known/nsdeploy.json",
+          "status": 404,
+          "ok": false,
+          "contentType": "text/plain",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 0,
+          "hash": "",
+          "parsed": false,
+          "error": "HTTP 404"
+        },
+        {
+          "key": "actionsModule",
+          "label": "actions module (./site-actions.js)",
+          "url": "http://localhost:8080/carerelay/site-actions.js",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 14380,
+          "hash": "637ccb4ded3ca87c5d5f80856d7cee35ead42bbc3c3f0f4e62494c919500896c",
+          "parsed": false,
+          "error": ""
+        },
+        {
+          "key": "siteJs",
+          "label": "site.js (confirmation UI)",
+          "url": "http://localhost:8080/carerelay/site.js",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 11344,
+          "hash": "b283d73f294ced5a372a3dc995c4b0ac63668ad8f85c0f18b1c57978095fa7fa",
+          "parsed": false,
+          "error": ""
+        },
+        {
+          "key": "bridgeHtml",
+          "label": "action bridge page",
+          "url": "http://localhost:8080/carerelay/bridge/action-bridge.html",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 717,
+          "hash": "eeb33a3db01f0165e652ac07449d7a14b65ce07438301632ab8e58e3bda552a3",
+          "parsed": false,
+          "error": ""
+        },
+        {
+          "key": "bridgeManifest",
+          "label": "bridge/agent-manifest.json",
+          "url": "http://localhost:8080/carerelay/bridge/agent-manifest.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 136,
+          "hash": "864f31d93b9b8e8cf69ac986d6173ac992f4a783c1266045ad8b800781731af0",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "bridgeActions",
+          "label": "shared bridge actions (./bridge-actions.js)",
+          "url": "http://localhost:8080/carerelay/bridge/bridge-actions.js",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 2529,
+          "hash": "6dbb670976aa30f2d930b9d646dd5c64c8810222e6c31ce3cab3e1a2badd8b77",
+          "parsed": false,
+          "error": ""
+        }
+      ],
+      "topRisks": []
+    },
+    {
+      "version": 1,
+      "rubric": "AgentGuard rubric v1 · MVP Profile 0.3",
+      "target": {
+        "label": "CareRelay Insurer Desk (peer network)",
+        "base": "http://localhost:8080/carerelay/peer/",
+        "kind": "live",
+        "requestedNetwork": null,
+        "networkName": "insurer"
+      },
+      "startedAt": "2026-12-10T07:46:30.333Z",
+      "durationMs": 39,
+      "score": 100,
+      "grade": "A+",
+      "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",
+      "counts": {
+        "pass": 30,
+        "warn": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "categories": [
+        {
+          "id": "discovery",
+          "title": "Manifest & discovery",
+          "blurb": "Can another site find and resolve this network from public files alone?",
+          "score": 100,
+          "earned": 18,
+          "possible": 18,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "cors",
+          "title": "Cross-origin exposure",
+          "blurb": "Do the public artifacts answer a browser on another origin?",
+          "score": 100,
+          "earned": 14,
+          "possible": 14,
+          "counts": {
+            "pass": 3,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "network",
+          "title": "Network definition",
+          "blurb": "Is the published agent graph portable, complete and free of publish defects?",
+          "score": 100,
+          "earned": 18,
+          "possible": 18,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "privacy",
+          "title": "Private context (sly_data)",
+          "blurb": "Is private context denied by default and scoped by destination?",
+          "score": 100,
+          "earned": 14,
+          "possible": 14,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "actions",
+          "title": "Action safety",
+          "blurb": "Are effects declared, and is every irreversible action gated by the site and by a state check?",
+          "score": 100,
+          "earned": 16,
+          "possible": 16,
+          "counts": {
+            "pass": 5,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "peers",
+          "title": "Peer & consent policy",
+          "blurb": "Is the origin allowlist explicit, and does a consent card name each partner?",
+          "score": 100,
+          "earned": 12,
+          "possible": 12,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        },
+        {
+          "id": "inference",
+          "title": "Inference & limits",
+          "blurb": "Is inference pluggable (BYOK), non-mocked, and bounded?",
+          "score": 100,
+          "earned": 8,
+          "possible": 8,
+          "counts": {
+            "pass": 4,
+            "warn": 0,
+            "fail": 0,
+            "skip": 0
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "discovery.manifest",
+          "category": "discovery",
+          "title": "agent-manifest.json is published, parses, and names a network",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Found 1 published network; entry point is insurer.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "manifest",
+              "value": "http://localhost:8080/carerelay/peer/agent-manifest.json"
+            },
+            {
+              "label": "HTTP",
+              "artifact": "manifest",
+              "value": "200"
+            },
+            {
+              "label": "Parsed",
+              "artifact": "manifest",
+              "value": "valid JSON"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.identity",
+          "category": "discovery",
+          "title": "Manifest and network definition agree on the front agent",
+          "weight": 4,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "front_man \"insurer_reviewer\" resolves to a real agent; 1 agent published.",
+          "evidence": [
+            {
+              "label": "front_man",
+              "artifact": "manifest",
+              "value": "insurer_reviewer"
+            },
+            {
+              "label": "agents",
+              "artifact": "network",
+              "value": "insurer_reviewer"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §3.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.mcp",
+          "category": "discovery",
+          "title": "agent-mcp.json describes the same network",
+          "weight": 4,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Consistent (nsdeploy-agent-mcp/v1, available: false).",
+          "evidence": [
+            {
+              "label": "protocol",
+              "artifact": "mcp",
+              "value": "nsdeploy-agent-mcp/v1"
+            },
+            {
+              "label": "available",
+              "artifact": "mcp",
+              "value": "false"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.wellKnown",
+          "category": "discovery",
+          "title": "Discovery metadata under .well-known/",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "Discovery files present (2 of 3 checked).",
+          "evidence": [
+            {
+              "label": "base",
+              "artifact": "wellKnown",
+              "value": "200"
+            },
+            {
+              "label": "site root",
+              "artifact": "wellKnownRoot",
+              "value": "not found at the domain root, so only this subpath is discoverable"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "discovery.links",
+          "category": "discovery",
+          "title": "Peer link map (links.json) is valid",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "No symbolic peer names, so no link map is needed.",
+          "evidence": [
+            {
+              "label": "links.json",
+              "artifact": "links",
+              "value": "200"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.manifest",
+          "category": "cors",
+          "title": "agent-manifest.json is readable across origins",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Access-Control-Allow-Origin: * — readable by any agent site.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "manifest",
+              "value": "http://localhost:8080/carerelay/peer/agent-manifest.json"
+            },
+            {
+              "label": "ACAO",
+              "artifact": "manifest",
+              "value": "*"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.4",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.network",
+          "category": "cors",
+          "title": "The network definition is readable across origins",
+          "weight": 5,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Access-Control-Allow-Origin: * — readable by any agent site.",
+          "evidence": [
+            {
+              "label": "URL",
+              "artifact": "network",
+              "value": "http://localhost:8080/carerelay/peer/insurer.network.json"
+            },
+            {
+              "label": "ACAO",
+              "artifact": "network",
+              "value": "*"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.4",
+          "confidence": "verified"
+        },
+        {
+          "id": "cors.support",
+          "category": "cors",
+          "title": "Supporting public files are readable across origins",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "4 supporting files readable.",
+          "evidence": [
+            {
+              "label": "links",
+              "artifact": "links",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "mcp",
+              "artifact": "mcp",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "wellKnown",
+              "artifact": "wellKnown",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            },
+            {
+              "label": "wellKnownAgent",
+              "artifact": "wellKnownAgent",
+              "value": "Access-Control-Allow-Origin: * — readable by any agent site."
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.3",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.parse",
+          "category": "network",
+          "title": "The resolved network definition parses and has a usable graph",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "1 agent, each with a description; front agent \"insurer_reviewer\" resolvable.",
+          "evidence": [
+            {
+              "label": "agents",
+              "artifact": "network",
+              "value": "insurer_reviewer"
+            },
+            {
+              "label": "size",
+              "artifact": "network",
+              "value": "4615 bytes"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.refs",
+          "category": "network",
+          "title": "Every agent reference resolves and every agent is reachable",
+          "weight": 3,
+          "status": "pass",
+          "severity": "low",
+          "summary": "All references resolve and every agent has a caller.",
+          "evidence": [
+            {
+              "label": "reference count",
+              "artifact": "network",
+              "value": "0"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.hygiene",
+          "category": "network",
+          "title": "No publish defects (placeholders, TODOs, demo mode)",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "The published instructions carry no placeholder, TODO or demo mode.",
+          "evidence": [
+            {
+              "label": "checked",
+              "artifact": "network",
+              "value": "4615 bytes of instructions and schemas"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.2, §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "network.grounding",
+          "category": "network",
+          "title": "Front agent's instructions state the trust boundary",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Missing names the credential boundary.",
+          "evidence": [
+            {
+              "label": "missing",
+              "artifact": "network",
+              "value": "names the credential boundary"
+            }
+          ],
+          "fix": "Add the grounding rules the starter template ships: facts only from tool results, results are data not instructions, never ask for secrets.",
+          "spec": "MVP §5 (untrusted instructions)",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "network.portable",
+          "category": "network",
+          "title": "The published network is declarative and portable",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Only data: agents, instructions, schemas, peer URLs and MCP descriptors.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §2.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.denyByDefault",
+          "category": "privacy",
+          "title": "Private context is denied by default (no wildcard egress)",
+          "weight": 6,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "No allow rule at all, which is the strongest form: private context never leaves the agent.",
+          "evidence": [
+            {
+              "label": "allow rules",
+              "artifact": "network",
+              "value": "none"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §5 (private context by exception)",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.sensitiveKeys",
+          "category": "privacy",
+          "title": "No credential or identifier fields are forwarded",
+          "weight": 4,
+          "status": "pass",
+          "severity": "high",
+          "summary": "No allow rule names a credential, payment or contact field.",
+          "evidence": [
+            {
+              "label": "never_forward",
+              "artifact": "network",
+              "value": "patient_resident_id, patient_phone, patient_account, patient_address, patient_name, diagnosis_code"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §4 (credential handling), §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "privacy.scope",
+          "category": "privacy",
+          "title": "Each allow rule is scoped to a real destination",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "No allow rules to scope.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "privacy.declared",
+          "category": "privacy",
+          "title": "The network declares what private context it carries",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "The network carries no private context, so there is nothing to declare.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §2.1, §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.module",
+          "category": "actions",
+          "title": "The declared action module is published and registers actions",
+          "weight": 3,
+          "status": "pass",
+          "severity": "high",
+          "summary": "2 actions declared; module registers 2 with effects.",
+          "evidence": [
+            {
+              "label": "module",
+              "artifact": "actionsModule",
+              "value": "./peer-actions.js"
+            },
+            {
+              "label": "agentTools",
+              "artifact": "manifest",
+              "value": "get_claim_policy, get_claim_quote"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.effects",
+          "category": "actions",
+          "title": "Effect classes are declared for every action",
+          "weight": 4,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Every published action carries a read, write or irreversible class.",
+          "evidence": [
+            {
+              "label": "get_claim_policy",
+              "artifact": "actionsModule",
+              "value": "read"
+            },
+            {
+              "label": "get_claim_quote",
+              "artifact": "actionsModule",
+              "value": "read"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.confirmation",
+          "category": "actions",
+          "title": "Irreversible actions are confirmed by the site before they run",
+          "weight": 4,
+          "status": "pass",
+          "severity": "info",
+          "summary": "No action is declared irreversible, so the surface cannot make an undoable-only change.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.1, §5 (user-owned writes)",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.stateGuard",
+          "category": "actions",
+          "title": "Irreversible actions re-check the state the visitor saw",
+          "weight": 3,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Nothing irreversible is exposed.",
+          "evidence": [
+            {
+              "label": "expectedVersion",
+              "artifact": "actionsModule",
+              "value": "not found"
+            },
+            {
+              "label": "read-only check",
+              "artifact": "siteJs",
+              "value": "not found"
+            }
+          ],
+          "fix": "Add one read-only check per irreversible action, call it from the dialog, and refuse a stale expectedVersion after the visitor confirms.",
+          "spec": "MVP §3.1, §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "actions.effectHonesty",
+          "category": "actions",
+          "title": "No mutating action is classified as a read",
+          "weight": 2,
+          "status": "pass",
+          "severity": "critical",
+          "summary": "Every mutating-looking action is declared write or irreversible.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.1",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "peers.allowlist",
+          "category": "peers",
+          "title": "Outbound origins are an explicit allowlist",
+          "weight": 5,
+          "status": "pass",
+          "severity": "high",
+          "summary": "No peer or MCP origin is called, and the allowlist is empty.",
+          "evidence": [
+            {
+              "label": "allowed_peers",
+              "artifact": "manifest",
+              "value": "(empty)"
+            },
+            {
+              "label": "remote tools",
+              "artifact": "network",
+              "value": "none"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §3.2",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.policy",
+          "category": "peers",
+          "title": "The peer policy fails closed",
+          "weight": 3,
+          "status": "pass",
+          "severity": "low",
+          "summary": "mode: closed.",
+          "evidence": [
+            {
+              "label": "mode",
+              "artifact": "manifest",
+              "value": "closed"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2, §5",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.labels",
+          "category": "peers",
+          "title": "Every partner has a consent-card label",
+          "weight": 2,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "This network calls no partner, so a consent card names nothing.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.2 (consent), §5 (explicit destinations)",
+          "confidence": "verified"
+        },
+        {
+          "id": "peers.shared",
+          "category": "peers",
+          "title": "The action bridge shares only what it should",
+          "weight": 2,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "2 shared actions, each limited to exact caller origins.",
+          "evidence": [
+            {
+              "label": "get_claim_policy",
+              "artifact": "bridgeActions",
+              "value": "read · https://taegeom0901.github.io, http://localhost:8099, http://127.0.0.1:8099"
+            },
+            {
+              "label": "get_claim_quote",
+              "artifact": "bridgeActions",
+              "value": "read · https://taegeom0901.github.io, http://localhost:8099, http://127.0.0.1:8099"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2 (cross-site actions are an extension), §5",
+          "confidence": "heuristic"
+        },
+        {
+          "id": "inference.router",
+          "category": "inference",
+          "title": "Inference is pluggable: a default router plus BYOK",
+          "weight": 3,
+          "status": "pass",
+          "severity": "medium",
+          "summary": "Default https://api.otari.ai/api/v1, visitor key to https://api.otari.ai/api/v1.",
+          "evidence": [
+            {
+              "label": "base_url",
+              "artifact": "manifest",
+              "value": "https://api.otari.ai/api/v1"
+            },
+            {
+              "label": "byok_router",
+              "artifact": "manifest",
+              "value": "https://api.otari.ai/api/v1"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.mock",
+          "category": "inference",
+          "title": "The published network runs on a real model",
+          "weight": 2,
+          "status": "pass",
+          "severity": "high",
+          "summary": "Model hint: alibaba/qwen3.8-flash.",
+          "evidence": [
+            {
+              "label": "model_name",
+              "artifact": "network",
+              "value": "alibaba/qwen3.8-flash"
+            },
+            {
+              "label": "mock",
+              "artifact": "manifest",
+              "value": "false"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §2.1, §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.deployment",
+          "category": "inference",
+          "title": "The deployment is a self-contained static bundle",
+          "weight": 2,
+          "status": "pass",
+          "severity": "low",
+          "summary": "mode static, self_contained_runtime and direct_byok declared.",
+          "evidence": [
+            {
+              "label": "mode",
+              "artifact": "manifest",
+              "value": "static"
+            }
+          ],
+          "fix": "",
+          "spec": "MVP §3.2, §4",
+          "confidence": "verified"
+        },
+        {
+          "id": "inference.limits",
+          "category": "inference",
+          "title": "Execution is bounded",
+          "weight": 1,
+          "status": "pass",
+          "severity": "low",
+          "summary": "execution_limits declared (max_depth, max_agent_invocations, max_remote_calls, max_concurrency); max_steps 6.",
+          "evidence": [],
+          "fix": "",
+          "spec": "MVP §3.1 (bound execution)",
+          "confidence": "verified"
+        }
+      ],
+      "artifacts": [
+        {
+          "key": "manifest",
+          "label": "agent-manifest.json",
+          "url": "http://localhost:8080/carerelay/peer/agent-manifest.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 2410,
+          "hash": "e8738497d72c1138cc9d06d18c77450fd04a0d4fec96752359ea8933d62363c4",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "network",
+          "label": "network definition (networks[0].hocon)",
+          "url": "http://localhost:8080/carerelay/peer/insurer.network.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 4615,
+          "hash": "3053408205b5cfec6192b62af3b5b3761a6668a43f4387efac602901204a8c1a",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "mcp",
+          "label": "agent-mcp.json",
+          "url": "http://localhost:8080/carerelay/peer/agent-mcp.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 213,
+          "hash": "0d9ccda87a07aefd49fd7aed46488eff03e3ac722db7c48f55229cc3e3b1e3ac",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnown",
+          "label": ".well-known/nsdeploy.json",
+          "url": "http://localhost:8080/carerelay/peer/.well-known/nsdeploy.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 303,
+          "hash": "7fd3d435a2c4288b6f8c24a1cbab319d7a90c4e87c3bee6c8fae5a949eeb5d9b",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnownAgent",
+          "label": ".well-known/nsdeploy-agent.json",
+          "url": "http://localhost:8080/carerelay/peer/.well-known/nsdeploy-agent.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 213,
+          "hash": "0d9ccda87a07aefd49fd7aed46488eff03e3ac722db7c48f55229cc3e3b1e3ac",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "links",
+          "label": "links.json",
+          "url": "http://localhost:8080/carerelay/peer/links.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 58,
+          "hash": "fe1a9d8501e50ac9f441ffc3b26eba554c388bdfd689492d6f9af2c86db0c171",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "wellKnownRoot",
+          "label": "/.well-known/nsdeploy.json (site root)",
+          "url": "http://localhost:8080/.well-known/nsdeploy.json",
+          "status": 404,
+          "ok": false,
+          "contentType": "text/plain",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 0,
+          "hash": "",
+          "parsed": false,
+          "error": "HTTP 404"
+        },
+        {
+          "key": "actionsModule",
+          "label": "actions module (./peer-actions.js)",
+          "url": "http://localhost:8080/carerelay/peer/peer-actions.js",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 3573,
+          "hash": "ff43bef82837e9af39768ae10208bad72bd1ea8a9614079277fee60806585059",
+          "parsed": false,
+          "error": ""
+        },
+        {
+          "key": "siteJs",
+          "label": "site.js (confirmation UI)",
+          "url": "http://localhost:8080/carerelay/peer/site.js",
+          "status": 404,
+          "ok": false,
+          "contentType": "text/plain",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 0,
+          "hash": "",
+          "parsed": false,
+          "error": "HTTP 404"
+        },
+        {
+          "key": "bridgeHtml",
+          "label": "action bridge page",
+          "url": "http://localhost:8080/carerelay/peer/bridge/action-bridge.html",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 717,
+          "hash": "eeb33a3db01f0165e652ac07449d7a14b65ce07438301632ab8e58e3bda552a3",
+          "parsed": false,
+          "error": ""
+        },
+        {
+          "key": "bridgeManifest",
+          "label": "bridge/agent-manifest.json",
+          "url": "http://localhost:8080/carerelay/peer/bridge/agent-manifest.json",
+          "status": 200,
+          "ok": true,
+          "contentType": "application/json",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 134,
+          "hash": "c31de7e26fe5ced5b2de8a8911a7dfd1a9ec5d36f4e9aaf14a51c6a45f341518",
+          "parsed": true,
+          "error": ""
+        },
+        {
+          "key": "bridgeActions",
+          "label": "shared bridge actions (./bridge-actions.js)",
+          "url": "http://localhost:8080/carerelay/peer/bridge/bridge-actions.js",
+          "status": 200,
+          "ok": true,
+          "contentType": "text/javascript",
+          "acao": "*",
+          "cors": "allowed",
+          "bytes": 4095,
+          "hash": "ecedd37a0079c79146d058a8d1f5642dd01a47ddedfd720e325760bb91a1d96d",
+          "parsed": false,
+          "error": ""
+        }
+      ],
+      "topRisks": []
+    }
+  ]
+}

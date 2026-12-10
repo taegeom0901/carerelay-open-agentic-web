@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CareRelay carries one hospital bill through four agents — patient portal, hospital desk, pharmacy and insurer review — on the Open Agentic Web protocol, and shows the payout before anyone files a claim.">
+    <meta name="color-scheme" content="light">
+    <title>CareRelay · one visit, four systems, one relay</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#board">Skip to the relay board</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🏥</span>
+        <span class="brand-name">CareRelay</span>
+        <span class="brand-tag">the clinic-to-insurer relay for agents</span>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#board">Relay</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#assistant">Assistant</a>
+        <a href="https://github.com/taegeom0901/carerelay-open-agentic-web" rel="noopener">Source</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Open Agentic Web · runs in your browser · four agents, one bill</p>
+        <h1 id="hero-title">One visit. Four systems.<br>One relay that shows the payout.</h1>
+        <p class="lede">
+          A Korean hospital bill passes through a patient portal, a hospital desk, a pharmacy and
+          an insurer's review agent. Each one answers in turn, on the open protocol, and the page
+          shows what the policy pays — coinsurance, the deductible, the per-visit cap — before
+          anyone files a claim. The first relay is already running below.
+        </p>
+        <div class="hero-actions">
+          <button id="demo-run" class="primary" type="button">▶ Run the relay</button>
+          <button id="demo-step" class="ghost" type="button">Step one stage</button>
+          <button id="demo-reset" class="ghost" type="button">Reset</button>
+          <span id="demo-hint" class="hint">1 click · 4 stages · ~2.8 s</span>
+        </div>
+        <p id="scan-status" class="scan-status" role="status" aria-live="polite">Ready. The page has not run a relay yet.</p>
+
+        <div class="scenario-block">
+          <h2 class="block-title">Pick a bill</h2>
+          <div id="scenario-list" class="scenario-grid" aria-label="Patient scenarios"></div>
+        </div>
+
+        <form id="relay-form" class="relay-form" novalidate>
+          <div class="form-head">
+            <h2 class="block-title">Your bill</h2>
+            <p class="muted small">The insurer's side is fixed: it is the claim policy its published agent network carries.</p>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Scenario</span>
+              <select id="relay-scenario"></select>
+            </label>
+            <label class="field">
+              <span>Total billed <em>KRW</em></span>
+              <input id="bill-total" type="number" inputmode="numeric" min="1" step="1" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Covered (급여)</span>
+              <input id="bill-covered" type="number" inputmode="numeric" min="0" step="1" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Non-covered (비급여)</span>
+              <input id="bill-noncovered" type="number" inputmode="numeric" min="0" step="1" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Visit type</span>
+              <select id="visit-type">
+                <option value="outpatient">Outpatient (통원)</option>
+                <option value="inpatient">Inpatient (입원)</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="docs">
+            <legend>Documents on file</legend>
+            <label class="doc-check"><input id="doc-receipt" type="checkbox" checked> Payment receipt <em>진료비 영수증</em></label>
+            <label class="doc-check"><input id="doc-itemized" type="checkbox" checked> Itemized statement <em>진료비 세부내역서</em></label>
+            <label class="doc-check"><input id="doc-referral" type="checkbox"> Referral letter <em>진료의뢰서</em></label>
+            <label class="doc-check"><input id="doc-prescription" type="checkbox"> Prescription <em>처방전</em></label>
+          </fieldset>
+          <div class="form-actions">
+            <button id="relay-open" class="primary" type="submit">Start the relay</button>
+            <span id="relay-status" class="muted small"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="board" class="board" aria-labelledby="board-title">
+        <h2 id="board-title" class="visually-hidden">Relay board</h2>
+
+        <article class="panel panel-relay" aria-labelledby="relay-title">
+          <div class="panel-head">
+            <h3 id="relay-title">No relay open</h3>
+            <span id="relay-chip" class="chip-status chip-idle">idle</span>
+          </div>
+          <p id="relay-subtitle" class="muted small">Pick a bill above, or press Run the relay.</p>
+          <p id="relay-story" class="story"></p>
+          <p id="stage-label" class="stage-label">Stage 0 of 4</p>
+          <div id="stage-strip" class="stage-strip" aria-label="Relay stages"></div>
+          <h4 class="sub-title">The bill, line by line</h4>
+          <div class="table-wrap">
+            <table class="bill-table">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Class</th><th scope="col">Amount</th><th scope="col">Billed by</th></tr>
+              </thead>
+              <tbody id="bill-body"></tbody>
+              <tfoot>
+                <tr><th scope="row">Billed in total</th><td></td><td id="bill-total-line" class="mono">—</td><td></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel panel-money" aria-labelledby="money-title">
+          <div class="panel-head">
+            <h3 id="money-title">What the policy pays</h3>
+            <span id="settle-policy" class="mono small">—</span>
+          </div>
+          <dl class="money-grid">
+            <div><dt>Total billed</dt><dd id="settle-total">—</dd></div>
+            <div><dt>Split</dt><dd id="settle-covered">—</dd></div>
+            <div><dt>Patient coinsurance</dt><dd id="settle-share">—</dd></div>
+            <div><dt>Deductible</dt><dd id="settle-deductible">—</dd></div>
+            <div><dt>Insurer share before caps</dt><dd id="settle-gross">—</dd></div>
+            <div class="money-pay"><dt>Insurer pays</dt><dd id="settle-payable">—</dd></div>
+            <div><dt>Left to the patient</dt><dd id="settle-gap">—</dd></div>
+          </dl>
+          <div class="cap-bar" aria-hidden="true">
+            <div id="cap-track" class="cap-track">
+              <div id="cap-total" class="cap-total"></div>
+              <div id="cap-payable" class="cap-payable"></div>
+              <div id="cap-cap" class="cap-cap"></div>
+            </div>
+          </div>
+          <div class="cap-scale">
+            <span id="cap-total-label">—</span>
+            <span id="cap-cap-label">—</span>
+            <span id="cap-payable-label">—</span>
+          </div>
+          <p id="cap-note" class="muted small">No bill on the desk.</p>
+          <p id="settle-hold" class="hold-note">No relay open.</p>
+        </article>
+
+        <article class="panel panel-timeline" aria-labelledby="timeline-title">
+          <div class="panel-head">
+            <h3 id="timeline-title">The relay, stage by stage</h3>
+            <span id="timeline-count" class="muted small">0 entries</span>
+          </div>
+          <ol id="timeline" class="timeline" aria-live="polite"></ol>
+          <p id="timeline-empty" class="empty">Nothing yet. Start the relay, or press Run the relay.</p>
+        </article>
+
+        <article class="panel panel-docs" aria-labelledby="docs-title">
+          <div class="panel-head">
+            <h3 id="docs-title">Document set</h3>
+            <span id="documents-count" class="muted small">No relay open.</span>
+          </div>
+          <ul id="documents-list" class="doc-list"></ul>
+          <p class="muted small">A missing document holds the claim; it does not change the payout behind it.</p>
+        </article>
+
+        <article id="outcome" class="panel panel-outcome" aria-labelledby="outcome-title">
+          <div class="panel-head">
+            <h3 id="outcome-title">Outcome</h3>
+            <span id="outcome-chip" class="chip-status chip-idle">—</span>
+          </div>
+          <p id="outcome-note" class="muted small">Nothing to file yet.</p>
+          <ul id="outcome-lines" class="outcome-lines"></ul>
+          <div class="outcome-actions">
+            <button id="claim-btn" class="primary" type="button" disabled>File the claim</button>
+            <button id="revoke-btn" class="ghost danger" type="button" disabled>Revoke the relay</button>
+          </div>
+          <p id="outcome-ref" class="mono small"></p>
+        </article>
+      </section>
+
+      <section id="peer" class="peer-section" aria-labelledby="peer-title">
+        <div class="section-head">
+          <div>
+            <h2 id="peer-title">The insurer is a published agent too</h2>
+            <p class="muted">
+              The caps, the coinsurance rates and the document rules are not baked into this
+              page: they sit in the insurer network's own definition, and this page reads them
+              before it prices a claim. Any origin can read the same files, and the sites the
+              insurer lists can ask it to adjudicate through its action bridge.
+            </p>
+          </div>
+          <button id="peer-refresh" class="ghost" type="button">Re-read the insurer</button>
+        </div>
+        <div class="peer-card">
+          <div class="peer-line"><span class="peer-label">Peer handshake</span><span id="peer-status" class="chip-status chip-idle">not read yet</span></div>
+          <dl class="peer-meta">
+            <div><dt>Network URL</dt><dd id="peer-base" class="mono">—</dd></div>
+            <div><dt>Front agent</dt><dd id="peer-agent" class="mono">—</dd></div>
+            <div><dt>Policy digest</dt><dd id="peer-hash" class="mono">—</dd></div>
+            <div><dt>Read at</dt><dd id="peer-at" class="mono">—</dd></div>
+          </dl>
+          <label class="field peer-field">
+            <span>Peer folder <em>any origin that publishes an insurer network</em></span>
+            <input id="peer-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="./peer/">
+          </label>
+          <p id="peer-detail" class="muted small">The page falls back to its bundled copy when the peer cannot be read; the chip says which one is in force.</p>
+        </div>
+      </section>
+
+      <section id="book" class="book-section" aria-labelledby="book-title">
+        <div class="section-head">
+          <div>
+            <h2 id="book-title">Claim book</h2>
+            <p id="book-count" class="muted">No claims in this browser.</p>
+          </div>
+          <p class="muted small">Filed claims and revoked relays stay in this browser. Nothing is sent anywhere.</p>
+        </div>
+        <ul id="book-list" class="book-list"></ul>
+      </section>
+
+      <section id="protocol" class="protocol-section" aria-labelledby="protocol-title">
+        <h2 id="protocol-title">The relay, in one screen</h2>
+        <div class="protocol-grid">
+          <article class="protocol-card">
+            <h3>Four stages, four parties</h3>
+            <ol class="protocol-list">
+              <li><strong>Intake</strong> — the patient portal logs the visit and the bill, covered and non-covered apart.</li>
+              <li><strong>Documents</strong> — the hospital desk assembles the set the insurer's rule asks for; a missing paper holds the claim.</li>
+              <li><strong>Pharmacy</strong> — the prescription is filled and the counseling is recorded with the drug cost.</li>
+              <li><strong>Claim</strong> — the insurer's review agent applies its published policy and returns the payout.</li>
+            </ol>
+          </article>
+          <article class="protocol-card">
+            <h3>How the money is worked out</h3>
+            <p>
+              Coinsurance comes off both halves of the bill — 20% of covered (급여), 30% of
+              non-covered (비급여) — then a fixed ₩10,000 outpatient deductible. The insurer's
+              share is then bounded by ₩200,000 per outpatient visit, ₩500,000 per inpatient
+              visit and ₩5,000,000 a year, with the year's earlier payouts subtracted.
+            </p>
+          </article>
+          <article class="protocol-card">
+            <h3>A cap is a cap</h3>
+            <p>
+              Nothing above the per-visit cap is paid on that claim, whatever the documents say,
+              and an excluded line is never paid. When a cap or an exclusion reduces the payout,
+              the insurer issues a payment statement (보험금 지급내역서) so the gap is on paper
+              for a secondary policy or a tax record.
+            </p>
+          </article>
+          <article class="protocol-card">
+            <h3>Two networks, two places</h3>
+            <p>
+              This page runs the patient portal, the hospital desk and the pharmacy, and prices
+              the claim from the policy the insurer publishes. <a href="peer/">The insurer's own
+              network</a> is published next door with its own manifest, agent and action bridge,
+              so an agent on another site can ask it to adjudicate without this page.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="table-title">What an agent may do here</h3>
+        <div class="table-wrap">
+          <table class="bill-table actions-table">
+            <thead>
+              <tr><th scope="col">Action</th><th scope="col">Effect</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">get_relay_state</td><td><span class="badge badge-read">read</span></td><td>The relay, every stage, the settlement, the document set and the claim book.</td></tr>
+              <tr><td class="mono">list_scenarios</td><td><span class="badge badge-read">read</span></td><td>The four bills a visitor can run, with their splits and claim types.</td></tr>
+              <tr><td class="mono">get_relay_protocol</td><td><span class="badge badge-read">read</span></td><td>The stages, the money rules, the document rules and the insurer peer's URL.</td></tr>
+              <tr><td class="mono">estimate_claim</td><td><span class="badge badge-read">read</span></td><td>What a bill would pay, without changing the relay.</td></tr>
+              <tr><td class="mono">start_care_relay</td><td><span class="badge badge-write">write</span></td><td>Opens a scenario, or the visitor's own bill, and runs the stages.</td></tr>
+              <tr><td class="mono">attach_document</td><td><span class="badge badge-write">write</span></td><td>Puts a missing document on file and resumes a held relay.</td></tr>
+              <tr><td class="mono">submit_insurance_claim</td><td><span class="badge badge-irreversible">irreversible</span></td><td>Records the claim as filed. Confirmed on the page, version-checked.</td></tr>
+              <tr><td class="mono">revoke_care_relay</td><td><span class="badge badge-irreversible">irreversible</span></td><td>Revokes the relay before a claim is filed. Confirmed on the page, version-checked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">
+          The suite audits these public artifacts with <a href="https://github.com/taegeom0901/agentguard-open-agentic-web" rel="noopener">AgentGuard</a>
+          and records the report in <code class="mono">audit/carerelay-audit.md</code>: effects declared, no wildcard
+          private context, an explicit peer policy, and a site-side dialog with a state check on both
+          irreversible actions.
+        </p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask CareRelay</h2>
+        <p>
+          Ask what the insurer would pay on a bill, why the gap is what it is, or to run a relay
+          with your numbers. The assistant reads this page through its own tools, and hands the
+          settlement arithmetic to a second agent. Anything that cannot be undone is confirmed by
+          this page before it runs.
+        </p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The relay itself runs without a key.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The relay and every payout above still work.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>CareRelay · an open agentic website built to the Worldwide Agentic Web MVP Profile 0.3 · <a href="https://github.com/taegeom0901/carerelay-open-agentic-web" rel="noopener">MIT-licensed source</a></p>
+      <p class="small muted">The relay files nothing with a real insurer, moves no money and decides no coverage. A filed claim is a record in this browser, priced by the demo policy the insurer network publishes.</p>
+    </footer>
+    <noscript><p class="noscript">CareRelay runs in your browser and needs JavaScript. The protocol section above still explains the rules.</p></noscript>
+  </body>
+</html>
