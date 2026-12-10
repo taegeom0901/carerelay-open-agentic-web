@@ -239,17 +239,33 @@ export class CareRelayPage {
     if (!this.relay) {
       return;
     }
+    const action = kind === "claim" ? "submit_insurance_claim" : "revoke_care_relay";
+    const args = {expectedVersion: this.version, actor: "page"};
+    const proceed = (confirmed) => {
+      if (!confirmed) {
+        return;
+      }
+      if (kind === "claim") {
+        this.submitClaim(args);
+      } else {
+        this.revokeRelay(args);
+      }
+    };
+    // site.js installs askForConsent once the runtime boots, so the page's own buttons and
+    // the assistant open the same dialog, with the same read-only check and the same words.
+    if (typeof this.askForConsent === "function") {
+      this.askForConsent(action, args).then(proceed, (error) => {
+        this.refuse(String((error && error.message) || error));
+      });
+      return;
+    }
     const sentence = kind === "claim"
       ? "File this claim? The relay records it as filed in this browser; a filed claim cannot be reopened, and nothing is transmitted to a real insurer."
       : "Revoke this relay? It closes and cannot be reopened.";
     if (typeof window !== "undefined" && typeof window.confirm === "function" && !window.confirm(sentence)) {
       return;
     }
-    if (kind === "claim") {
-      this.submitClaim({expectedVersion: this.version, actor: "page"});
-    } else {
-      this.revokeRelay({expectedVersion: this.version, actor: "page"});
-    }
+    proceed(true);
   }
 
   // ------------------------------------------------------------------- state

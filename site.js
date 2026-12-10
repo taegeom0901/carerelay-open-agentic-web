@@ -58,6 +58,8 @@ export class AssistantMount {
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
+      // The page's own buttons ask through the same dialog as the assistant.
+      App.page.askForConsent = (action, args) => AssistantMount.ask(action, args);
       // The chat grows with the page, so the page scrolls to show new messages.
       ChatFollow.start(document.querySelector("#agent-app"));
       const needsKey = AssistantMount.needsKey(booted.engine);
@@ -129,6 +131,23 @@ export class AssistantMount {
     }
     AssistantMount.keepFocusInChat();
     return confirmed;
+  }
+
+  /**
+   * Ask the visitor about one irreversible action of this page, through its dialog.
+   *
+   * @param action The action name.
+   * @param args Its arguments.
+   * @return {Promise<boolean>} True when the visitor confirms.
+   * @raises Error The site's reason, when its own check refuses the action.
+   */
+  static ask(action, args) {
+    const item = {action: action, origin: new URL(document.URL).origin, effect: "irreversible", arguments: args};
+    const content = AssistantMount.dialogContent(item);
+    if (content.refusal) {
+      return Promise.reject(new Error(content.refusal));
+    }
+    return new Promise(AssistantMount.openDialog.bind(null, content));
   }
 
   /**

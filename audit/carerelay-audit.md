@@ -5,7 +5,7 @@
 - Rubric: AgentGuard rubric v1 · MVP Profile 0.3
 - Target: http://localhost:8080/carerelay/
 - Network: `carerelay`
-- Audited: 2026-12-10T07:48:57.492Z (39 ms)
+- Audited: 2026-12-10T07:49:55.777Z (43 ms)
 - Auditor: AgentGuard scanner v1 (entry 1), reading public artifacts only; no target code executed
 
 ## Dimensions
@@ -263,7 +263,7 @@
 | links.json | 200 | allowed | 60 | `5de37ba8a71171a7f718d0905c8ae4bf76bbde98e517013becdda71401dd48c4` |
 | /.well-known/nsdeploy.json (site root) | 404 | allowed | 0 | — |
 | actions module (./site-actions.js) | 200 | allowed | 14380 | `637ccb4ded3ca87c5d5f80856d7cee35ead42bbc3c3f0f4e62494c919500896c` |
-| site.js (confirmation UI) | 200 | allowed | 11344 | `b283d73f294ced5a372a3dc995c4b0ac63668ad8f85c0f18b1c57978095fa7fa` |
+| site.js (confirmation UI) | 200 | allowed | 12181 | `aa5ef72750c64ec92931d0a315eedefd355d49df542bf694ffe2ecaf20b06aaf` |
 | action bridge page | 200 | allowed | 717 | `eeb33a3db01f0165e652ac07449d7a14b65ce07438301632ab8e58e3bda552a3` |
 | bridge/agent-manifest.json | 200 | allowed | 136 | `864f31d93b9b8e8cf69ac986d6173ac992f4a783c1266045ad8b800781731af0` |
 | shared bridge actions (./bridge-actions.js) | 200 | allowed | 2529 | `6dbb670976aa30f2d930b9d646dd5c64c8810222e6c31ce3cab3e1a2badd8b77` |
@@ -278,7 +278,7 @@
 - Rubric: AgentGuard rubric v1 · MVP Profile 0.3
 - Target: http://localhost:8080/carerelay/peer/
 - Network: `insurer`
-- Audited: 2026-12-10T07:48:57.547Z (26 ms)
+- Audited: 2026-12-10T07:49:55.835Z (31 ms)
 - Auditor: AgentGuard scanner v1 (entry 1), reading public artifacts only; no target code executed
 
 ## Dimensions

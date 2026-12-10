@@ -225,7 +225,8 @@ The design decisions behind the score:
 - **Irreversible means irreversible.** Both final moves have a site-owned `<dialog>` in
   `site.js`, a read-only pre-check (`checkSubmitClaim`, `checkRevokeRelay`) that runs before the
   dialog opens, and an `expectedVersion` guard that refuses a stale view after the visitor
-  confirms.
+  confirms. The page's own buttons ask through the same dialog as the assistant, so a visitor
+  and a model are confirmed by the same words.
 - **No patient identifier is carried.** The network declares no `sly_data` allow rule at all —
   the strongest form — and writes the boundary down anyway: `never_forward` names the resident
   registration number, the phone number, the bank account, the address, the name and the
@@ -271,14 +272,14 @@ desk has no chat surface of its own — it answers a caller's agent, whose page 
 node --test "tests/*.test.mjs"
 ```
 
-61 tests, no provider and no network: the real runtime, the real page, the real engine and the
+62 tests, no provider and no network: the real runtime, the real page, the real engine and the
 real published files, read from disk.
 
 - `tests/relay.test.mjs` (24) — the bill validation, the settlement arithmetic on all four
   bills, the per-visit and annual caps, an excluded line, the document rule per claim type, the
   stages of every scenario, the hold and the resume, determinism, and that the peer's published
   policy cannot drift from this bundle's copy.
-- `tests/carerelay.test.mjs` (29) — the network and its grounding rules; every action name, its
+- `tests/carerelay.test.mjs` (30) — the network and its grounding rules; every action name, its
   effect and its manifest entry; the bridge sharing only the protocol read; the boot demo; the
   four bills in the form; the peer handshake and its fallback; the insurer's quote; the read and
   write tools as model tools inside a 20,000-character budget; the held claim that cannot be
@@ -348,7 +349,7 @@ tools/audit_carerelay.mjs         re-runs the audit
 tools/check_ids.mjs               every id the scripts ask for exists in index.html
 tools/sim.mjs                     prints every bill's relay, stage by stage
 tools/browser_check.mjs           runs the page's boot path and auto-start without a browser
-tests/                            61 tests: engine, page, actions, dialogs, peer, audit
+tests/                            62 tests: engine, page, actions, dialogs, peer, audit
 runtime/ · peer/runtime/          nsDeploy browser runtime (Apache 2.0, unmodified copy)
 DEMO_SCRIPT_2MIN.md               the two-minute demo, with a 30-second cut
 ```

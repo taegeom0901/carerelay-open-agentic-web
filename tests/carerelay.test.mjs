@@ -741,6 +741,26 @@ class CareRelayTest {
     assert.equal(App.page.book.at(0).payable, 42800);
   }
 
+  /** The page's own buttons ask through the site dialog once the runtime is mounted. */
+  static async testPageButtonsUseTheSiteDialog() {
+    await CareRelayTest.arrangeReady("asthma-pharmacy");
+    const asked = [];
+    App.page.askForConsent = async (action, args) => {
+      asked.push({action, args});
+      return false;
+    };
+    document.getElementById("claim-btn").dispatch("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(asked.length, 1, "The page button must ask the site dialog.");
+    assert.equal(asked[0].action, CLAIM_ACTION);
+    assert.equal(App.page.relay.status, "ready", "A declined dialog files nothing.");
+    App.page.askForConsent = async () => true;
+    document.getElementById("claim-btn").dispatch("click");
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(App.page.relay.status, "filed");
+    delete App.page.askForConsent;
+  }
+
   /** A visitor can point the page at an insurer peer on another origin, and only the page does. */
   static async testPeerEndpointField() {
     const field = document.getElementById("peer-url");
@@ -796,5 +816,6 @@ test("a filed claim is final", CareRelayTest.testConfirmedClaimIsFinal);
 test("a stale expectedVersion files nothing", CareRelayTest.testStaleVersionIsRefused);
 test("revoking closes the relay and keeps the stages", CareRelayTest.testRevokeKeepsTheStages);
 test("the page's own controls reach the same operations", CareRelayTest.testPageControlsAreWired);
+test("the page's buttons ask through the site dialog", CareRelayTest.testPageButtonsUseTheSiteDialog);
 test("the peer folder is fixed by the page, not chosen by a model", CareRelayTest.testPeerEndpointField);
 test("the chat asks for a key only when the site needs one", CareRelayTest.testNeedsKey);
