@@ -285,10 +285,11 @@ export class AssistantMount {
       exact.open = true;
     }
     const confirmButton = document.createElement("button");
+    confirmButton.className = "primary";
     confirmButton.textContent = content.confirm;
     confirmButton.addEventListener("click", dialog.close.bind(dialog, "confirm"));
     const declineButton = document.createElement("button");
-    declineButton.className = "assistant-decline";
+    declineButton.className = "ghost assistant-decline";
     declineButton.textContent = content.decline;
     declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
     dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));

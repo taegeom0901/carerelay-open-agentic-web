@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-10T07:49:55.868Z",
+  "auditedAt": "2026-12-10T07:50:30.353Z",
   "reports": [
     {
       "version": 1,
@@ -11,8 +11,8 @@
         "requestedNetwork": null,
         "networkName": "carerelay"
       },
-      "startedAt": "2026-12-10T07:49:55.777Z",
-      "durationMs": 43,
+      "startedAt": "2026-12-10T07:50:30.275Z",
+      "durationMs": 37,
       "score": 100,
       "grade": "A+",
       "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",
@@ -900,8 +900,8 @@
           "contentType": "text/javascript",
           "acao": "*",
           "cors": "allowed",
-          "bytes": 12181,
-          "hash": "aa5ef72750c64ec92931d0a315eedefd355d49df542bf694ffe2ecaf20b06aaf",
+          "bytes": 12228,
+          "hash": "e37c3228f8388d60785502c1c4aca967b7973d376ad95e611a54d1273863c49e",
           "parsed": false,
           "error": ""
         },
@@ -960,8 +960,8 @@
         "requestedNetwork": null,
         "networkName": "insurer"
       },
-      "startedAt": "2026-12-10T07:49:55.835Z",
-      "durationMs": 31,
+      "startedAt": "2026-12-10T07:50:30.323Z",
+      "durationMs": 28,
       "score": 100,
       "grade": "A+",
       "verdict": "No defect and no warning: the published artifacts meet every check in this rubric.",
