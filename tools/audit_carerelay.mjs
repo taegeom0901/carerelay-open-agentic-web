@@ -12,7 +12,7 @@
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
-import {AgentGuardScanner, digest} from "../../agentguard/scanner.js";
+import {AgentGuardScanner, digest} from "../vendor/agentguard/scanner.js";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "http://localhost:8080/carerelay/";

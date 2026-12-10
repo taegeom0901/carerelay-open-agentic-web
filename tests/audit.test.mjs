@@ -8,7 +8,7 @@ import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import {AgentGuardScanner, digest} from "../../agentguard/scanner.js";
+import {AgentGuardScanner, digest} from "../vendor/agentguard/scanner.js";
 import {fileFetcher} from "./fixtures.mjs";
 
 const BASE = "http://localhost:8080/carerelay/";

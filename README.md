@@ -1,3 +1,6 @@
+🎥 Demo video: https://youtu.be/k5HW6Qjx7-g
+🏆 Devpost: https://devpost.com/software/carerelay-four-agents-one-hospital-bill
+
 # 🏥 CareRelay
 
 **One hospital bill, four agents, one relay.** A patient portal, a hospital desk, a pharmacy
@@ -197,12 +200,14 @@ node agentic-web-starter/skills/agentify-website/scripts/serve_site.mjs carerela
 ## Security and conformance
 
 The bundle is audited with **AgentGuard** (entry 1) — the same `collect()` + `analyze()` engine
-that grades any agentic site, reading these public files and never running them:
+that grades any agentic site, reading these public files and never running them. This is a
+**self-audit, not an independent certification**: the auditor and the audited share an author,
+so the score shows what the published artifacts satisfy — not a third-party verdict:
 
 | Site | Score | Grade | Checks |
 | --- | ---: | --- | --- |
-| CareRelay desk | **100/100** | A+ | 30 pass · 0 warn · 0 fail · 0 skipped |
-| CareRelay Insurer Desk (peer) | **100/100** | A+ | 30 pass · 0 warn · 0 fail · 0 skipped |
+| CareRelay desk | **100/100** | self-audit | 30 pass · 0 warn · 0 fail · 0 skipped |
+| CareRelay Insurer Desk (peer) | **100/100** | self-audit | 30 pass · 0 warn · 0 fail · 0 skipped |
 
 | Dimension | Weight | Desk | Peer |
 | --- | ---: | ---: | ---: |
@@ -325,8 +330,9 @@ prints every non-passing finding, and rewrites `audit/`.
   relay itself does not.
 - **Static hosting only**, with the patched nsDeploy runtime in `runtime/`. The network file,
   instructions included, is public.
-- **Not a certification of anything.** The 100/100 is a score of these public artifacts at scan
-  time against AgentGuard's published rubric, produced by the same code path as any other audit.
+- **Not a certification of anything.** The 100/100 is a self-audit: a score of these public
+  artifacts at scan time against AgentGuard's published rubric, produced by the same code path
+  as any other audit but by the same author. Treat it as a regression check, not a verdict.
 
 ## Repository layout
 
